@@ -1,0 +1,20 @@
+type Customer{
+    id: ID
+    name: String
+    age: Int
+    city: String
+    #orders(limit:Int!): [CustomerOrder]!
+    orders: [CustomerOrder]!
+    address: Address
+    account: Account
+}
+
+input AgeRangeFilter{
+    minAge: Int!
+    maxAge: Int!
+}
+
+type CustomerOrder{
+    id: ID
+    description: String
+}
