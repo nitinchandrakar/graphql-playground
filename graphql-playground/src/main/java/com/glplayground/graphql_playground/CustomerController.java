@@ -5,6 +5,8 @@ import com.glplayground.graphql_playground.dto.Customer;
 import com.glplayground.graphql_playground.dto.CustomerOrderDto;
 import com.glplayground.graphql_playground.service.CustomerService;
 import com.glplayground.graphql_playground.service.OrderService;
+import graphql.schema.DataFetchingEnvironment;
+import graphql.schema.DataFetchingFieldSelectionSet;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.graphql.data.method.annotation.Argument;
 import org.springframework.graphql.data.method.annotation.BatchMapping;
@@ -33,8 +35,24 @@ public class CustomerController {
 //        return this.customerService.allCustomers();
 //    }
 
+//    @QueryMapping
+//    public Flux<Customer> customers() {
+//        return this.customerService.allCustomers();
+//    }
+
+    // Data fetching selection set
+//    @QueryMapping
+//    public Flux<Customer> customers(DataFetchingFieldSelectionSet selectionSet) {
+//        System.out.println("Requested fields: " + selectionSet.getFields());
+//
+//        return this.customerService.allCustomers();
+//    }
+
+    // Data fetching environment
+
     @QueryMapping
-    public Flux<Customer> customers() {
+    public Flux<Customer> customers(DataFetchingEnvironment environment) {
+        System.out.println("Requested fields: " + environment.getDocument());
         return this.customerService.allCustomers();
     }
 
@@ -77,4 +95,5 @@ public class CustomerController {
 //    public Mono<Integer> age(){
 //        return Mono.just( IntStream.range(1, 100).findAny().orElse(0));
 //    }
+
 }
